@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>MCA Department · OUTR Bhubaneswar</title>
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --card: #fff;
+        --ink: #1b2236;
+        --mute: #5b647a;
+        --brand: #1f3c88;
+        --accent: #e8a317;
+        --line: #e1e5ef;
+        --hero: #1f3c88;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1424;
+          --card: #171e33;
+          --ink: #e8ecf7;
+          --mute: #9aa4bd;
+          --brand: #8fb0ff;
+          --line: #273050;
+          --hero: #1a2a5e;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0f1424;
+        --card: #171e33;
+        --ink: #e8ecf7;
+        --mute: #9aa4bd;
+        --brand: #8fb0ff;
+        --line: #273050;
+        --hero: #1a2a5e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --hero: #1a2a5e;
+        }
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      header {
+        background: var(--hero);
+        color: #fff;
+        padding: 22px 20px;
+        text-align: center;
+      }
+      header h1 {
+        margin: 0;
+        font-size: clamp(1.3rem, 4vw, 2rem);
+      }
+      header p {
+        margin: 4px 0 0;
+        opacity: 0.85;
+      }
+      nav {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        flex-wrap: wrap;
+        padding: 6px;
+        z-index: 5;
+      }
+      nav a {
+        padding: 8px 18px;
+        border-radius: 8px;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      nav a:hover {
+        background: var(--bg);
+      }
+      nav a.on {
+        background: var(--brand);
+        color: #fff;
+      }
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 24px 16px;
+      }
+      section {
+        display: none;
+      }
+      section.show {
+        display: block;
+        animation: f 0.35s;
+      }
+      @keyframes f {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      h2 {
+        margin: 0 0 12px;
+        color: var(--brand);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat b {
+        display: block;
+        font-size: 2rem;
+        color: var(--brand);
+      }
+      .stat span {
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .ticker {
+        background: var(--accent);
+        color: #222;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+      .av {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      :root[data-theme="dark"] .av {
+        color: #0f1424;
+      }
+      .tag {
+        display: inline-block;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 2px 10px;
+        font-size: 0.8rem;
+        color: var(--mute);
+        margin: 2px 4px 2px 0;
+      }
+      .bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+        width: 100%;
+      }
+      .bar input {
+        flex: 2;
+        min-width: 180px;
+      }
+      .bar select {
+        flex: 1;
+        min-width: 140px;
+      }
+      button {
+        font: inherit;
+        background: var(--brand);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      :root[data-theme="dark"] button {
+        color: #0f1424;
+      }
+      label {
+        display: block;
+        margin: 10px 0 4px;
+        font-weight: 600;
+      }
+      .err {
+        color: #c0392b;
+        font-size: 0.85rem;
+        min-height: 1em;
+      }
+      .ok {
+        background: #e6f6ea;
+        color: #1d6b34;
+        padding: 12px;
+        border-radius: 8px;
+        display: none;
+        margin-top: 12px;
+      }
+      .auth {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .auth a {
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        padding: 6px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .auth a.fill {
+        background: #fff;
+        color: #1f3c88;
+      }
+      .auth button {
+        background: #fff;
+        color: #1f3c88;
+        padding: 6px 14px;
+      }
+      .auth span {
+        opacity: 0.9;
+      }
+      .note {
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
+      .pw {
+        display: flex;
+        gap: 6px;
+      }
+      .pw button {
+        padding: 8px 12px;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      input[type="radio"] {
+        width: auto;
+        margin-right: 4px;
+      }
+      .rg label {
+        display: inline;
+        font-weight: 400;
+        margin-right: 14px;
+      }
+      .ptab {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .ptab th {
+        text-align: left;
+        color: var(--mute);
+        width: 38%;
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ptab td {
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      #logo {
+        height: 130px;
+        width: 130px;
+        position: absolute;
+        top: 10px;
+        left: 300px;
+      }
+      .gwrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+      .gtrack {
+        display: flex;
+        transition: transform 0.6s ease;
+      }
+      .gs {
+        min-width: 100%;
+        aspect-ratio: 2/1;
+        position: relative;
+        background: linear-gradient(135deg, var(--brand), var(--accent));
+      }
+      .gs img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .gs span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 10px 14px;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+      }
+      .gb {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.45);
+        color: #fff;
+        padding: 6px 14px;
+        font-size: 1.4rem;
+      }
+      .gp {
+        left: 8px;
+      }
+      .gn {
+        right: 8px;
+      }
+      .gdots {
+        text-align: center;
+        margin-top: 10px;
+      }
+      .gdots i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--line);
+        margin: 0 4px;
+        cursor: pointer;
+      }
+      .gdots i.on {
+        background: var(--brand);
+      }
+      footer {
+        text-align: center;
+        color: var(--mute);
+        padding: 20px;
+        font-size: 0.9rem;
+      }
+      ul {
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Department of Computer Applications (MCA)</h1>
+      <p>Odisha University of Technology and Research · Bhubaneswar</p>
+      <div class="auth" id="auth"></div>
+      <img id="logo" src="outrlogo.png" alt="OUTR LOGO" />
+    </header>
+    <nav id="nav">
+      <a href="#home" data-p="home">Home</a
+      ><a href="#faculty" data-p="faculty">Faculty</a
+      ><a href="#alumni" data-p="alumni">Alumni</a
+      ><a href="#syllabus" data-p="syllabus">Syllabus</a
+      ><a href="#contact" data-p="contact">Contact Us</a>
+    </nav>
+    <main>
+      <section id="home">
+        <div class="ticker" id="ticker"></div>
+        <div class="card">
+          <h2>About Us</h2>
+          <p>
+            The MCA department at OUTR offers a two-year postgraduate programme
+            that prepares graduates for careers in software development, data,
+            and emerging technologies. Our approach blends strong computing
+            fundamentals with project work, industry exposure and research.
+          </p>
+          <p>
+            Students build real applications, work in labs, and take part in
+            seminars, hackathons and placement training throughout the
+            programme.
+          </p>
+        </div>
+        <div class="card" id="gal" aria-label="Photo gallery">
+          <h2>Gallery</h2>
+          <div class="gwrap">
+            <div class="gtrack" id="gtrack"></div>
+            <button class="gb gp" id="gprev" aria-label="Previous picture">
+              &lsaquo;</button
+            ><button class="gb gn" id="gnext" aria-label="Next picture">
+              &rsaquo;
+            </button>
+          </div>
+          <div class="gdots" id="gdots"></div>
+        </div>
+        <div class="grid" id="stats"></div>
+        <h2 style="margin-top: 20px">Programme Highlights</h2>
+        <div class="grid" id="hl"></div>
+        <div class="card" style="margin-top: 16px">
+          <h2>Curriculum at a Glance</h2>
+          <div class="bar">
+            <select id="sem" aria-label="Semester"></select>
+          </div>
+          <ul id="sub"></ul>
+          <p><a href="#syllabus">View detailed syllabus →</a></p>
+        </div>
+      </section>
+
+      <section id="faculty">
+        <h2>Our Faculty</h2>
+        <div class="bar">
+          <input
+            id="q"
+            placeholder="Search by name or area…"
+            aria-label="Search faculty"
+          /><select id="area" aria-label="Filter by area"></select>
+        </div>
+        <div class="grid" id="fl"></div>
+        <p class="err" style="color: var(--mute)">
+          Sample entries — replace with the department’s official faculty list.
+        </p>
+      </section>
+
+      <section id="alumni">
+        <h2>Alumni</h2>
+        <div class="bar">
+          <select id="batch" aria-label="Filter by batch"></select>
+        </div>
+        <div class="grid" id="al"></div>
+        <p class="err" style="color: var(--mute)">
+          Sample entries — replace with real alumni details.
+        </p>
+      </section>
+
+      <section id="login">
+        <div class="card" style="max-width: 440px; margin: 0 auto">
+          <div id="acct" style="display: none"></div>
+          <div id="lgw">
+            <h2>Log in</h2>
+            <label for="lu">Email ID (username)</label
+            ><input id="lu" type="email" autocomplete="username" />
+            <label for="lp">Password</label
+            ><input id="lp" type="password" autocomplete="current-password" />
+            <div class="err" id="elg"></div>
+            <button id="lgb">Log in</button>
+            <p>New here? <a href="#register">Create an account</a></p>
+          </div>
+          <p class="note">
+            Accounts are saved in the MySQL database; passwords are stored as
+            secure hashes, never as plain text.
+          </p>
+        </div>
+      </section>
+
+      <section id="syllabus">
+        <h2>Syllabus</h2>
+        <div class="card">
+          <a
+            href="https://www.outr.ac.in/public/uploads/10-CS-Syllabus-MCA_1.pdf"
+            target="_blank"
+            rel="noopener"
+            >Click here to view syllabus</a
+          >
+        </div>
+      </section>
+
+      <section id="register">
+        <div class="card" style="max-width: 440px; margin: 0 auto">
+          <h2>Register</h2>
+          <label for="rn">Name</label><input id="rn" autocomplete="name" />
+          <label for="re">Email address</label
+          ><input id="re" type="email" autocomplete="email" />
+          <label for="rp">Password</label
+          ><input id="rp" type="password" autocomplete="new-password" />
+          <label for="rc">Retype password</label
+          ><input id="rc" type="password" autocomplete="new-password" />
+          <div class="err" id="erg"></div>
+          <button id="rgb">Register</button>
+          <p>Already registered? <a href="#login">Log in</a></p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Us</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Department Office</h3>
+            <p>
+              MCA Department<br />Odisha University of Technology and
+              Research<br />Bhubaneswar, Odisha
+            </p>
+            <p>Email: info@outr.ac.in<br />Phone: 0674-2386075</p>
+          </div>
+          <div class="card">
+            <h3>Send a message</h3>
+            <div id="f">
+              <label for="n">Name</label><input id="n" />
+              <div class="err" id="en"></div>
+              <label for="e">Email</label><input id="e" type="email" />
+              <div class="err" id="ee"></div>
+              <label for="m">Message</label
+              ><textarea id="m" rows="4"></textarea>
+              <div class="err" id="em"></div>
+              <button id="send">Send</button>
+              <div class="ok" id="ok">
+                Thank you! Your message was validated. (Demo form: connect a
+                backend or email service to deliver it.)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="yr"></span> MCA Department, OUTR ·</footer>
+    <script>
+      var D = {
+        notices: [
+          "Admissions: check the official OUTR portal for the latest MCA notices",
+          "Placement training sessions begin this semester",
+          "Department seminar series open to all students",
+        ],
+        stats: [
+          ["2", "Year programme"],
+          ["4", "Semesters"],
+          ["20+", "Industry talks / yr"],
+          ["100%", "Project-based learning"],
+        ],
+        hl: [
+          [
+            "Modern Curriculum",
+            "Programming, databases, web, cloud and AI/ML.",
+          ],
+          [
+            "Labs & Projects",
+            "Hands-on lab work and a final-semester project.",
+          ],
+          ["Career Support", "Aptitude, interview prep and placement drives."],
+          ["Research & Events", "Seminars, workshops and hackathons."],
+        ],
+        sem: {
+          "Semester 1": [
+            "Data Structures",
+            "Database Management Systems",
+            "Computer Organization",
+            "Discrete Mathematics",
+            "Programming Lab",
+          ],
+          "Semester 2": [
+            "Design & Analysis of Algorithms",
+            "Operating Systems",
+            "Object-Oriented Programming",
+            "Computer Networks",
+            "Web Technology Lab",
+          ],
+          "Semester 3": [
+            "Software Engineering",
+            "Machine Learning",
+            "Cloud Computing",
+            "Elective I",
+            "Mini Project",
+          ],
+          "Semester 4": [
+            "Elective II",
+            "Seminar",
+            "Major Project / Internship",
+          ],
+        },
+        fac: [
+          [
+            "Dr. Debashis Gountia",
+            "Professor",
+            "Computer Organization and Architecture",
+          ],
+          [
+            "Dr. Subhasish Mohapatra",
+            "Associate Professor",
+            "Web Design and Technologies",
+          ],
+          [
+            "Prof. Swarnalata Pati",
+            "Assistant Professor",
+            "Introduction to Computational Technologies",
+          ],
+          [
+            "Prof. Ashok Mohanty",
+            "Assistant Professor",
+            "Research Methodology and IPR",
+          ],
+          [
+            "Prof. Sushant Rout",
+            "Assistant Professor",
+            "Mathematical Methods in Engineering",
+          ],
+        ],
+        al: [
+          ["Alumni One", "Software Engineer", "Batch 2021"],
+          ["Alumni Two", "Data Analyst", "Batch 2021"],
+          ["Alumni Three", "Full Stack Developer", "Batch 2022"],
+          ["Alumni Four", "Cloud Engineer", "Batch 2023"],
+          ["Alumni Five", "Entrepreneur", "Batch 2023"],
+          ["Alumni Six", "QA Lead", "Batch 2022"],
+        ],
+      };
+      function $(i) {
+        return document.getElementById(i);
+      }
+      function ini(n) {
+        return n
+          .replace(/^(Dr\.|Prof\.)\s*/, "")
+          .split(" ")
+          .map(function (w) {
+            return w[0];
+          })
+          .join("")
+          .slice(0, 2);
+      }
+      function esc(s) {
+        var d = document.createElement("div");
+        d.textContent = s;
+        return d.innerHTML;
+      }
+      // routing
+      function route() {
+        var p = (location.hash || "#home").slice(1);
+        if (!$(p)) p = "home";
+        if (p === "login") showAuth();
+        document.querySelectorAll("section").forEach(function (s) {
+          s.classList.toggle("show", s.id === p);
+        });
+        document.querySelectorAll("nav a").forEach(function (a) {
+          a.classList.toggle("on", a.dataset.p === p);
+        });
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", route);
+      // home
+      var ti = 0;
+      function tick() {
+        $("ticker").textContent = "📢 " + D.notices[ti % D.notices.length];
+        ti++;
+      }
+      tick();
+      setInterval(tick, 3500);
+      $("stats").innerHTML = D.stats
+        .map(function (s) {
+          return (
+            '<div class="card stat"><b>' +
+            s[0] +
+            "</b><span>" +
+            s[1] +
+            "</span></div>"
+          );
+        })
+        .join("");
+      $("hl").innerHTML = D.hl
+        .map(function (h) {
+          return (
+            '<div class="card"><h3 style="margin:0 0 6px">' +
+            h[0] +
+            '</h3><span style="color:var(--mute)">' +
+            h[1] +
+            "</span></div>"
+          );
+        })
+        .join("");
+      $("sem").innerHTML = Object.keys(D.sem)
+        .map(function (k) {
+          return "<option>" + k + "</option>";
+        })
+        .join("");
+      function sub() {
+        $("sub").innerHTML = D.sem[$("sem").value]
+          .map(function (s) {
+            return "<li>" + s + "</li>";
+          })
+          .join("");
+      }
+      $("sem").onchange = sub;
+      sub();
+      // faculty
+      var areas = ["All areas"].concat(
+        D.fac
+          .map(function (f) {
+            return f[2];
+          })
+          .filter(function (v, i, a) {
+            return a.indexOf(v) === i;
+          }),
+      );
+      $("area").innerHTML = areas
+        .map(function (a) {
+          return "<option>" + a + "</option>";
+        })
+        .join("");
+      function fl() {
+        var q = $("q").value.toLowerCase(),
+          a = $("area").value;
+        var r = D.fac.filter(function (f) {
+          return (
+            (a === "All areas" || f[2] === a) &&
+            (f[0] + f[2]).toLowerCase().indexOf(q) > -1
+          );
+        });
+        $("fl").innerHTML = r.length
+          ? r
+              .map(function (f) {
+                return (
+                  '<div class="card"><div class="av">' +
+                  ini(f[0]) +
+                  "</div><b>" +
+                  esc(f[0]) +
+                  '</b><br><span style="color:var(--mute)">' +
+                  f[1] +
+                  '</span><br><span class="tag">' +
+                  f[2] +
+                  "</span></div>"
+                );
+              })
+              .join("")
+          : "<p>No faculty match your search.</p>";
+      }
+      $("q").oninput = fl;
+      $("area").onchange = fl;
+      fl();
+      // alumni
+      var bs = ["All batches"].concat(
+        D.al
+          .map(function (x) {
+            return x[2];
+          })
+          .filter(function (v, i, a) {
+            return a.indexOf(v) === i;
+          })
+          .sort(),
+      );
+      $("batch").innerHTML = bs
+        .map(function (b) {
+          return "<option>" + b + "</option>";
+        })
+        .join("");
+      function al() {
+        var b = $("batch").value;
+        $("al").innerHTML = D.al
+          .filter(function (x) {
+            return b === "All batches" || x[2] === b;
+          })
+          .map(function (x) {
+            return (
+              '<div class="card"><div class="av">' +
+              ini(x[0]) +
+              "</div><b>" +
+              esc(x[0]) +
+              '</b><br><span style="color:var(--mute)">' +
+              x[1] +
+              '</span><br><span class="tag">' +
+              x[2] +
+              "</span></div>"
+            );
+          })
+          .join("");
+      }
+      $("batch").onchange = al;
+      al();
+      // contact
+      $("send").onclick = function () {
+        var ok = true;
+        function chk(id, er, t, msg) {
+          var bad = !t($(id).value.trim());
+          $(er).textContent = bad ? msg : "";
+          if (bad) ok = false;
+        }
+        chk(
+          "n",
+          "en",
+          function (v) {
+            return v.length > 1;
+          },
+          "Please enter your name.",
+        );
+        chk(
+          "e",
+          "ee",
+          function (v) {
+            return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+          },
+          "Please enter a valid email.",
+        );
+        chk(
+          "m",
+          "em",
+          function (v) {
+            return v.length > 9;
+          },
+          "Message should be at least 10 characters.",
+        );
+        $("ok").style.display = ok ? "block" : "none";
+        if (ok) {
+          ["n", "e", "m"].forEach(function (i) {
+            $(i).value = "";
+          });
+        }
+      };
+      // auth (talks to the Flask + MySQL backend)
+      var mem = { s: null };
+      function api(path, body) {
+        return fetch("/api/" + path, {
+          method: body ? "POST" : "GET",
+          headers: { "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined,
+          credentials: "same-origin",
+        })
+          .then(function (r) {
+            return r
+              .json()
+              .catch(function () {
+                return {};
+              })
+              .then(function (j) {
+                j.ok = r.ok;
+                return j;
+              });
+          })
+          .catch(function () {
+            return { ok: false, error: "Cannot reach the server." };
+          });
+      }
+      function hdr() {
+        var s = mem.s;
+        $("auth").innerHTML = s
+          ? "<span>Signed in as <b>" +
+            esc(s.name) +
+            '</b></span><button id="lo">Log out</button>'
+          : '<a href="#login">Log in</a><a class="fill" href="#register">Register</a>';
+        if (s)
+          $("lo").onclick = function () {
+            api("logout", {}).then(function () {
+              mem.s = null;
+              hdr();
+              location.hash = "login";
+              route();
+            });
+          };
+      }
+      function showAuth() {
+        var s = mem.s;
+        $("acct").style.display = s ? "block" : "none";
+        $("lgw").style.display = s ? "none" : "block";
+        if (s)
+          $("acct").innerHTML =
+            "<h2>Welcome, " +
+            esc(s.name) +
+            "</h2><p>You are logged in as " +
+            esc(s.email) +
+            ".</p>";
+      }
+      function em(v) {
+        return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+      }
+      $("rgb").onclick = function () {
+        var n = $("rn").value.trim(),
+          e = $("re").value.trim().toLowerCase(),
+          p = $("rp").value,
+          c = $("rc").value,
+          x = $("erg");
+        if (n.length < 2) return (x.textContent = "Please enter your name.");
+        if (!em(e))
+          return (x.textContent = "Please enter a valid email address.");
+        if (p.length < 8)
+          return (x.textContent = "Password must be at least 8 characters.");
+        if (p !== c) return (x.textContent = "Passwords do not match.");
+        api("register", { name: n, email: e, password: p }).then(function (j) {
+          if (!j.ok) return (x.textContent = j.error || "Registration failed.");
+          mem.s = j.user;
+          ["rn", "re", "rp", "rc"].forEach(function (i) {
+            $(i).value = "";
+          });
+          x.textContent = "";
+          hdr();
+          location.hash = "login";
+          route();
+        });
+      };
+      $("lgb").onclick = function () {
+        var e = $("lu").value.trim().toLowerCase(),
+          p = $("lp").value,
+          x = $("elg");
+        if (!em(e) || !p)
+          return (x.textContent = "Enter your email and password.");
+        api("login", { email: e, password: p }).then(function (j) {
+          if (!j.ok) return (x.textContent = j.error || "Login failed.");
+          mem.s = j.user;
+          x.textContent = "";
+          $("lu").value = "";
+          $("lp").value = "";
+          hdr();
+          route();
+        });
+      };
+      api("me").then(function (j) {
+        mem.s = j.ok ? j.user : null;
+        hdr();
+        route();
+      });
+      hdr();
+      var G = [
+          ["images/campus.png", "Our campus"],
+          ["images/events.png", "Department events"],
+          ["images/classroom.jpeg", "Labs and classrooms"],
+        ],
+        gi = 0,
+        gt;
+      $("gtrack").innerHTML = G.map(function (g) {
+        return (
+          '<div class="gs"><img src="' +
+          g[0] +
+          '" alt="' +
+          g[1] +
+          '" onerror="this.style.display=\'none\'"><span>' +
+          g[1] +
+          "</span></div>"
+        );
+      }).join("");
+      $("gdots").innerHTML = G.map(function (g, i) {
+        return '<i data-i="' + i + '"></i>';
+      }).join("");
+      function gs(i) {
+        gi = (i + G.length) % G.length;
+        $("gtrack").style.transform = "translateX(-" + gi * 100 + "%)";
+        document.querySelectorAll("#gdots i").forEach(function (d, k) {
+          d.classList.toggle("on", k === gi);
+        });
+      }
+      function gauto() {
+        clearInterval(gt);
+        gt = setInterval(function () {
+          gs(gi + 1);
+        }, 4000);
+      }
+      $("gprev").onclick = function () {
+        gs(gi - 1);
+        gauto();
+      };
+      $("gnext").onclick = function () {
+        gs(gi + 1);
+        gauto();
+      };
+      $("gdots").onclick = function (e) {
+        if (e.target.dataset.i) {
+          gs(+e.target.dataset.i);
+          gauto();
+        }
+      };
+      $("gal").onmouseenter = function () {
+        clearInterval(gt);
+      };
+      $("gal").onmouseleave = gauto;
+      gs(0);
+      gauto();
+      $("yr").textContent = new Date().getFullYear();
+      route();
+    </script>
+  </body>
+</html>
